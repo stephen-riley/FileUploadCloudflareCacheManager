@@ -1,0 +1,74 @@
+{
+	"name": "FileUploadCloudflareCacheManager",
+	"version": "1.0.0",
+	"author": [
+		"Custom MediaWiki Extension"
+	],
+	"descriptionmsg": "fileuploadcloudflarecachemanager-desc",
+	"license-name": "GPL-2.0-or-later",
+	"type": "other",
+	"requires": {
+		"MediaWiki": ">= 1.45.0"
+	},
+	"MessagesDirs": {
+		"FileUploadCloudflareCacheManager": [
+			"i18n"
+		]
+	},
+	"AutoloadNamespaces": {
+		"MediaWiki\\Extension\\FileUploadCloudflareCacheManager\\": "includes/"
+	},
+	"HookHandlers": {
+		"main": {
+			"class": "MediaWiki\\Extension\\FileUploadCloudflareCacheManager\\Hooks",
+			"services": [
+				"MainConfig",
+				"JobQueueGroup"
+			]
+		}
+	},
+	"Hooks": {
+		"UploadComplete": "main"
+	},
+	"JobClasses": {
+		"cloudflarePurgeFileCache": {
+			"class": "MediaWiki\\Extension\\FileUploadCloudflareCacheManager\\PurgeFileCacheJob",
+			"services": [
+				"MainConfig",
+				"HttpRequestFactory"
+			],
+			"needsPage": false
+		}
+	},
+	"config": {
+		"CloudflareCacheManagerEnabled": {
+			"value": false,
+			"description": "Enable purging overwritten files from Cloudflare and removing stale local thumbnails."
+		},
+		"CloudflareCacheManagerZoneId": {
+			"value": "",
+			"description": "Cloudflare Zone ID used for exact-URL cache purge requests."
+		},
+		"CloudflareCacheManagerApiToken": {
+			"value": "",
+			"description": "Cloudflare API Token scoped to Zone -> Cache Purge."
+		},
+		"CloudflareCacheManagerBaseUrl": {
+			"value": "",
+			"description": "Public base URL for constructing purge URLs. Falls back to $wgCanonicalServer, then $wgServer."
+		},
+		"CloudflareCacheManagerPurgeFilePage": {
+			"value": true,
+			"description": "Whether to also purge the File:<name> description page URL on overwrite."
+		},
+		"CloudflareCacheManagerPurgeLocalThumbs": {
+			"value": true,
+			"description": "Whether to delete existing local thumbnail files before queuing the Cloudflare purge."
+		},
+		"CloudflareCacheManagerDebugLog": {
+			"value": false,
+			"description": "Enable verbose debug logging on the FileUploadCloudflareCacheManager logger channel."
+		}
+	},
+	"manifest_version": 2
+}

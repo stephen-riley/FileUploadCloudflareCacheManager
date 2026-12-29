@@ -1,0 +1,20 @@
+# IDE and editor files
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS metadata
+.DS_Store
+Thumbs.db
+
+# Temporary and log files
+*.log
+*.tmp
+*.bak
+
+# Composer / local dev artifacts (if ever run locally)
+/vendor/
+/node_modules/
+/composer.lock

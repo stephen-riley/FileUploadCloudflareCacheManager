@@ -1,0 +1,8 @@
+{
+	"@metadata": {
+		"authors": [
+			"Custom MediaWiki Extension"
+		]
+	},
+	"fileuploadcloudflarecachemanager-desc": "Removes stale local thumbnails and purges exact Cloudflare cache URLs asynchronously when an existing uploaded file is overwritten."
+}
